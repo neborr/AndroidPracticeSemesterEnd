@@ -20,20 +20,55 @@ class NotesRepositoryImpl(
 ) : NotesRepository {
 
     override fun getNotes(): Flow<List<Note>> =
-        dao.getAll().map { notes -> notes.map { it.toNote() } }
+        dao.getAll().map { notes ->
+            notes.map { it.toNote() }
+        }
 
-    override suspend fun addNote(text: String, photoUriString: String?) {
-        val savedPhotoPath = photoUriString?.let { savePhotoToInternalStorage(it) }
-        dao.insert(NoteEntity(text = text, photoPath = savedPhotoPath))
+    override suspend fun addNote(
+        text: String,
+        photoUriString: String?
+    ) {
+        val savedPhotoPath = photoUriString?.let {
+            savePhotoToInternalStorage(it)
+        }
+
+        dao.insert(
+            NoteEntity(
+                text = text,
+                photoPath = savedPhotoPath
+            )
+        )
     }
 
-    private suspend fun savePhotoToInternalStorage(photoUriString: String): String? = withContext(Dispatchers.IO) {
+    override suspend fun deleteAllNotes() {
+        dao.deleteAll()
+
+        withContext(Dispatchers.IO) {
+            File(
+                context.filesDir,
+                "note_photos"
+            ).deleteRecursively()
+        }
+    }
+
+    private suspend fun savePhotoToInternalStorage(
+        photoUriString: String
+    ): String? = withContext(Dispatchers.IO) {
+
         try {
             val uri = photoUriString.toUri()
-            val photosDir = File(context.filesDir, "note_photos").apply {
+
+            val photosDir = File(
+                context.filesDir,
+                "note_photos"
+            ).apply {
                 if (!exists()) mkdirs()
             }
-            val photoFile = File(photosDir, "photo_${UUID.randomUUID()}.jpg")
+
+            val photoFile = File(
+                photosDir,
+                "photo_${UUID.randomUUID()}.jpg"
+            )
 
             context.contentResolver.openInputStream(uri)?.use { input ->
                 photoFile.outputStream().use { output ->
@@ -42,6 +77,7 @@ class NotesRepositoryImpl(
             } ?: return@withContext null
 
             photoFile.absolutePath
+
         } catch (e: Exception) {
             e.printStackTrace()
             null

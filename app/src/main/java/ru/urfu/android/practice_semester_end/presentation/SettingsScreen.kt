@@ -46,8 +46,6 @@ fun SettingsScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Переключение темы
-
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -63,11 +61,7 @@ fun SettingsScreen(
                 )
 
                 Text(
-                    text = if (isDarkTheme) {
-                        "Включена"
-                    } else {
-                        "Выключена"
-                    },
+                    text = if (isDarkTheme) "Включена" else "Выключена",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -80,8 +74,6 @@ fun SettingsScreen(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
-
-        // Очистка приложения
 
         Text(
             text = "Очистка приложения",
@@ -107,8 +99,6 @@ fun SettingsScreen(
         }
     }
 
-    // Диалог подтверждения удаления
-
     if (showClearDialog) {
 
         AlertDialog(
@@ -123,12 +113,11 @@ fun SettingsScreen(
             text = {
                 Text(
                     "Это действие нельзя отменить. " +
-                            "Все заметки и прикреплённые фотографии будут удалены."
+                    "Все заметки и прикреплённые фотографии будут удалены."
                 )
             },
 
             confirmButton = {
-
                 TextButton(
                     onClick = {
                         viewModel.clearNotes()
@@ -140,7 +129,6 @@ fun SettingsScreen(
             },
 
             dismissButton = {
-
                 TextButton(
                     onClick = {
                         showClearDialog = false

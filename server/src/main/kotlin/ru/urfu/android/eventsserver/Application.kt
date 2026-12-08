@@ -15,6 +15,7 @@ data class EventDto(
     val id: Long,
     val title: String,
     val details: String,
+    val time: String,
 )
 
 @Serializable
@@ -27,7 +28,7 @@ data class EventData(
 
 private val events = listOf(
     EventData(1, "Открытие недели мобильной разработки", "Доклады и знакомство с программой семестра", "2026-12-07T18:30:00"),
-    EventData(2, "Митап Kotlin-сообщества", "Гость из индустрии рассказывает про серверный Kotlin", "2026-12-09T19:00:00"),
+    EventData(2, "Митап Kotlin-сообщества", "Гость из индустрии рассказывает про серверный Kotlin", "2026-12-08T10:26:00"),
     EventData(3, "Хакатон Mobile Sprint", "48 часов на мобильный прототип, команды до четырёх человек", "2026-12-12T10:00:00"),
     EventData(4, "Мастер-класс по Compose", "Разбираем декларативный UI на живом примере", "2026-12-15T18:00:00"),
     EventData(5, "Собеседование с HR: как готовиться", "Разбор типовых вопросов и практика ответов", "2026-12-18T17:00:00"),
@@ -41,7 +42,7 @@ fun main() {
         }
         routing {
             get("/events") {
-                call.respond(events.map { EventDto(it.id, it.title, it.details) })
+                call.respond(events.map { EventDto(it.id, it.title, it.details, it.time) })
             }
         }
     }.start(wait = true)

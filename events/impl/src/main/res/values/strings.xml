@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="event_reminder_action">Напомнить о событии</string>
+    <string name="event_reminder_channel">Напоминания о событиях</string>
+    <string name="event_reminder_started">Событие начинается</string>
+    <string name="event_reminder_scheduled">Напоминание запланировано на %1$s</string>
+    <string name="event_reminder_past">Время события уже прошло</string>
+    <string name="event_reminder_notifications_disabled">Разрешите уведомления приложения</string>
+    <string name="event_reminder_exact_alarm_disabled">Разрешите точные напоминания в настройках приложения</string>
+    <string name="event_reminder_retry">Нажмите на колокольчик ещё раз</string>
+</resources>

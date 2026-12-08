@@ -24,12 +24,15 @@ fun EventsScreen(
     viewModel: EventsViewModel = koinViewModel(),
 ) {
     val events by viewModel.events.collectAsStateWithLifecycle()
+    val onReminderClick = rememberReminderAction { id ->
+        viewModel.events.value.firstOrNull { it.id == id }
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenTitle(title = "События")
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             items(events, key = { it.id }) { event ->
-                EventListItem(event = event)
+                EventListItem(event = event, onReminderClick = { onReminderClick(event) })
             }
         }
     }

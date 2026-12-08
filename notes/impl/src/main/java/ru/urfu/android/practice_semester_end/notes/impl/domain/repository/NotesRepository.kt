@@ -5,6 +5,14 @@ import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.domain.model.Note
 
 interface NotesRepository {
+
     fun getNotes(): Flow<List<Note>>
-    suspend fun addNote(text: String, photoUriString: String? = null, event: EventSummary? = null)
+
+    suspend fun addNote(
+        text: String,
+        photoUriString: String? = null,
+        event: EventSummary? = null
+    )
+
+    suspend fun deleteAllNotes()
 }

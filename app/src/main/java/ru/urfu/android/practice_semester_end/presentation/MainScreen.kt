@@ -60,8 +60,6 @@ fun MainScreen(
 
                 val current = navigator.backStack.lastOrNull()
 
-                // Вкладка событий
-
                 NavigationBarItem(
                     selected = current == EventsRoute,
                     onClick = {
@@ -80,8 +78,6 @@ fun MainScreen(
                     }
                 )
 
-                // Вкладка заметок
-
                 NavigationBarItem(
                     selected = current == NotesRoute,
                     onClick = {
@@ -99,8 +95,6 @@ fun MainScreen(
                         Text("Заметки")
                     }
                 )
-
-                // Вкладка настроек
 
                 NavigationBarItem(
                     selected = current == SettingsRoute,

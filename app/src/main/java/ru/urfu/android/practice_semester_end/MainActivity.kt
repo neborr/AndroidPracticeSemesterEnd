@@ -21,7 +21,6 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
 
-        // Хранилище настроек
         val preferences = getSharedPreferences(
             "app_settings",
             MODE_PRIVATE
@@ -29,14 +28,12 @@ class MainActivity : ComponentActivity() {
 
         setContent {
 
-            // Загружаем сохранённую тему
             var isDarkTheme by remember {
                 mutableStateOf(
                     preferences.getBoolean("dark_theme", false)
                 )
             }
 
-            // Применяем выбранную тему
             PracticeSemesterEndTheme(
                 darkTheme = isDarkTheme
             ) {
@@ -48,7 +45,6 @@ class MainActivity : ComponentActivity() {
 
                         isDarkTheme = dark
 
-                        // Сохраняем выбор
                         preferences.edit()
                             .putBoolean("dark_theme", dark)
                             .apply()

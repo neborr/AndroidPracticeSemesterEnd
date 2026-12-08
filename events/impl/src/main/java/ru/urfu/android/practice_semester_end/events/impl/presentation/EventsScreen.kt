@@ -53,7 +53,7 @@ fun EventsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
-                            text = state.errorMessage,
+                            text = state.errorMessage!!,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.error,
                         )
@@ -67,7 +67,7 @@ fun EventsScreen(
                     Column(modifier = Modifier.fillMaxSize()) {
                         if (state.errorMessage != null) {
                             Text(
-                                text = state.errorMessage,
+                                text = state.errorMessage!!,
                                 color = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.padding(vertical = 8.dp),
                             )

@@ -90,6 +90,7 @@ fun EventsScreen(
                                 EventListItem(
                                     event = event,
                                     onReminderClick = { onReminderClick(event) },
+                                    onAddNoteClick = { viewModel.onAddNoteClick(event) },
                                 )
                             }
                         }

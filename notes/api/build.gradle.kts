@@ -17,3 +17,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
+
+dependencies {
+    api(project(":core"))
+    api(project(":events:api"))
+}

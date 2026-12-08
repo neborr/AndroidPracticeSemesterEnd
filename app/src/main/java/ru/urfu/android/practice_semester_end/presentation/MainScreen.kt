@@ -36,9 +36,9 @@ import ru.urfu.android.practice_semester_end.core.navigation.Route
 import ru.urfu.android.practice_semester_end.events.impl.presentation.EventsScreen
 import ru.urfu.android.practice_semester_end.events.impl.presentation.navigation.EventsRoute
 
+import ru.urfu.android.practice_semester_end.notes.api.AddNoteRoute
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.AddNoteDialog
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.NotesScreen
-import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.AddNoteRoute
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.NotesRoute
 
 @Composable
@@ -156,8 +156,8 @@ fun MainScreen(
 
                     entry<AddNoteRoute>(
                         metadata = DialogSceneStrategy.dialog()
-                    ) {
-                        AddNoteDialog()
+                    ) { route ->
+                        AddNoteDialog(event = route.event)
                     }
                 }
             )

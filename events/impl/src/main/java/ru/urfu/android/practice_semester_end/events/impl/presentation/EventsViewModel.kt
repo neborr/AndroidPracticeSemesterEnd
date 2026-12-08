@@ -7,8 +7,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import ru.urfu.android.practice_semester_end.core.navigation.Navigator
+import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.events.impl.domain.model.Event
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.GetEventsUseCase
+import ru.urfu.android.practice_semester_end.notes.api.AddNoteRoute
 
 data class EventsViewState(
     val events: List<Event> = emptyList(),
@@ -17,6 +20,7 @@ data class EventsViewState(
 )
 
 class EventsViewModel(
+    private val navigator: Navigator,
     private val getEvents: GetEventsUseCase,
 ) : ViewModel() {
 
@@ -46,5 +50,9 @@ class EventsViewModel(
                 )
             }
         }
+    }
+
+    fun onAddNoteClick(event: Event) {
+        navigator.goTo(AddNoteRoute(EventSummary(event.id, event.title)))
     }
 }

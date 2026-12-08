@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":events:api"))
     implementation(project(":events:impl"))
+    implementation(project(":notes:api"))
     implementation(project(":notes:impl"))
 
     implementation(platform(libs.androidx.compose.bom))

@@ -46,12 +46,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.model.AddNoteViewState
 
 @Composable
 fun AddNoteDialog(
-    viewModel: AddNoteViewModel = koinViewModel(),
+    event: EventSummary? = null,
+    viewModel: AddNoteViewModel = koinViewModel(parameters = { parametersOf(event) }),
 ) {
     val state by viewModel.viewState.collectAsStateWithLifecycle()
 

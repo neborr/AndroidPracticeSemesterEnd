@@ -1,5 +1,6 @@
 package ru.urfu.android.practice_semester_end.di
 
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
@@ -49,7 +50,14 @@ val viewModelModule = module {
 
     viewModelOf(::NotesViewModel)
 
-    viewModelOf(::AddNoteViewModel)
+    viewModel { params ->
+        AddNoteViewModel(
+            navigator = get(),
+            addNote = get(),
+            getEventSummaries = get(),
+            initialEvent = params.getOrNull<EventSummary>(),
+        )
+    }
 
     viewModelOf(::SettingsViewModel)
 }

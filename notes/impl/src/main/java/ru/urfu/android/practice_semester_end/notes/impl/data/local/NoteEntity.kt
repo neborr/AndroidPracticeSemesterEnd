@@ -8,4 +8,6 @@ data class NoteEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val text: String,
     val photoPath: String? = null,
+    val eventId: Long? = null,
+    val eventTitle: String? = null,
 )

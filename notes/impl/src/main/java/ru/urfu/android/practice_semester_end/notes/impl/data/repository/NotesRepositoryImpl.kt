@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.data.local.NoteEntity
 import ru.urfu.android.practice_semester_end.notes.impl.data.local.NotesDao
 import ru.urfu.android.practice_semester_end.notes.impl.data.mapper.toNote
@@ -22,9 +23,16 @@ class NotesRepositoryImpl(
     override fun getNotes(): Flow<List<Note>> =
         dao.getAll().map { notes -> notes.map { it.toNote() } }
 
-    override suspend fun addNote(text: String, photoUriString: String?) {
+    override suspend fun addNote(text: String, photoUriString: String?, event: EventSummary?) {
         val savedPhotoPath = photoUriString?.let { savePhotoToInternalStorage(it) }
-        dao.insert(NoteEntity(text = text, photoPath = savedPhotoPath))
+        dao.insert(
+            NoteEntity(
+                text = text,
+                photoPath = savedPhotoPath,
+                eventId = event?.id,
+                eventTitle = event?.title,
+            ),
+        )
     }
 
     private suspend fun savePhotoToInternalStorage(photoUriString: String): String? = withContext(Dispatchers.IO) {

@@ -12,12 +12,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -27,16 +32,21 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import org.koin.androidx.compose.koinViewModel
+import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.model.AddNoteViewState
 
 @Composable
@@ -50,6 +60,7 @@ fun AddNoteDialog(
         onTextChange = viewModel::onTextChange,
         onPhotoSelected = viewModel::onPhotoSelected,
         onRemovePhotoClick = viewModel::onRemovePhotoClicked,
+        onEventSelected = viewModel::onEventSelected,
         onSaveClick = viewModel::onSaveClicked,
         onDismiss = viewModel::onBack,
     )
@@ -63,6 +74,7 @@ fun AddNoteDialog(
     onRemovePhotoClick: () -> Unit = {},
     onSaveClick: () -> Unit = {},
     onDismiss: () -> Unit = {},
+    onEventSelected: (EventSummary?) -> Unit = {},
 ) {
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -73,7 +85,7 @@ fun AddNoteDialog(
         onDismissRequest = onDismiss,
         title = { Text("Новая заметка") },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = state.text,
                     onValueChange = onTextChange,
@@ -125,6 +137,8 @@ fun AddNoteDialog(
                     )
                     Text(if (state.photoUri == null) "Выбрать фото из галереи" else "Изменить фото")
                 }
+                Spacer(modifier = Modifier.height(12.dp))
+                NoteEventPicker(state = state, onEventSelected = onEventSelected)
             }
         },
         confirmButton = {
@@ -141,6 +155,60 @@ fun AddNoteDialog(
             }
         },
     )
+}
+
+@Composable
+private fun NoteEventPicker(
+    state: AddNoteViewState,
+    onEventSelected: (EventSummary?) -> Unit,
+) {
+    val events = state.events.orEmpty()
+    var expanded by remember { mutableStateOf(false) }
+
+    Text("Событие (необязательно)", style = MaterialTheme.typography.labelLarge)
+    Box(modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(
+            onClick = { expanded = true },
+            enabled = events.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = state.selectedEvent?.title ?: "Без события",
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DropdownMenuItem(
+                text = { Text("Без события") },
+                onClick = {
+                    onEventSelected(null)
+                    expanded = false
+                },
+            )
+            for (event in events) {
+                DropdownMenuItem(
+                    text = { Text(event.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                    onClick = {
+                        onEventSelected(event)
+                        expanded = false
+                    },
+                )
+            }
+        }
+    }
+
+    val status = when {
+        state.eventLoadFailed -> "Не удалось загрузить события"
+        state.events == null -> "Загрузка событий…"
+        events.isEmpty() -> "Нет доступных событий"
+        else -> null
+    }
+    if (status != null) {
+        Text(status, style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 @Preview(showBackground = true)

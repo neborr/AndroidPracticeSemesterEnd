@@ -1,5 +1,6 @@
 package ru.urfu.android.practice_semester_end.notes.impl.presentation
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,13 +23,22 @@ class AddNoteViewModel(
         mutableState.update { it.copy(text = text) }
     }
 
+    fun onPhotoSelected(uri: Uri?) {
+        mutableState.update { it.copy(photoUri = uri) }
+    }
+
+    fun onRemovePhotoClicked() {
+        mutableState.update { it.copy(photoUri = null) }
+    }
+
     fun onBack() {
         navigator.goBack()
     }
 
     fun onSaveClicked() {
         viewModelScope.launch {
-            addNote(viewState.value.text)
+            val state = viewState.value
+            addNote(state.text, state.photoUri?.toString())
             navigator.goBack()
         }
     }
